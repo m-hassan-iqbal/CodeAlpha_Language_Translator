@@ -7,13 +7,13 @@ A modular, layered architecture separating presentation, core domain logic, and 
 graph TD
     User([User / Browser]) <--> App[app.py]
     
-    subgraph UI Layer
+    subgraph UILayer ["UI Layer"]
         Sidebar[components/sidebar.py]
         InputSec[components/input_section.py]
         OutputSec[components/output_section.py]
     end
     
-    subgraph Core Domain
+    subgraph CoreDomain ["Core Domain"]
         Config[src/config.py]
         Validator[src/validators.py]
         Detector[src/language_detector.py]
@@ -22,10 +22,16 @@ graph TD
         Translator[src/translator.py]
     end
     
-    App --> UI Layer
+    App --> Sidebar
+    App --> InputSec
+    App --> OutputSec
     App --> Translator
-    Translator --> Core Domain
-    AIService --> LLM[External LLM: OpenAI / Groq / Gemini]
+    Translator --> Config
+    Translator --> Validator
+    Translator --> Detector
+    Translator --> Prompts
+    Translator --> AIService
+    AIService --> LLM["External LLM: OpenAI / Groq / Gemini"]
 ```
 
 ## 2. Component Responsibilities
