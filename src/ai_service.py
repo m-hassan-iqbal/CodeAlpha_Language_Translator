@@ -1,4 +1,4 @@
-"""AI service integration with robust multi-provider support (Groq, Gemini, OpenAI)."""
+"""AI service integration with robust multi-provider support."""
 
 import logging
 from typing import Optional
@@ -23,15 +23,14 @@ class AIService:
 
     def __init__(self, config: AppConfig):
         self.config = config
-        self._client: Optional[OpenAI] = None
-        self._active_model: str = config.model
 
-    def _initialize_client(self) -> tuple[OpenAI, str]:
+    def _get_client_and_model(self) -> tuple[OpenAI, str]:
         """
-        Detect provider from API key or secrets and configure the OpenAI client:
-        - Groq: key starts with 'gsk_'
-        - Google Gemini: key starts with 'AIza'
-        - OpenAI: key starts with 'sk-'
+        Configure the OpenAI client and target model.
+        Supports:
+        - Groq: key starts with 'gsk_' -> uses 'openai/gpt-oss-20b'
+        - Gemini: key starts with 'AIza' -> uses 'gemini-1.5-flash'
+        - OpenAI: key starts with 'sk-' -> uses 'gpt-4o-mini'
         """
         raw_key = self.config.api_key.strip() if self.config.api_key else ""
         if not raw_key:
@@ -41,23 +40,27 @@ class AIService:
             )
 
         base_url = self.config.base_url
-        model = self.config.model.strip() if self.config.model else "gpt-4o-mini"
+        model = self.config.model.strip() if self.config.model else ""
 
         # 1. Groq Detection (Keys always start with 'gsk_')
         if raw_key.startswith("gsk_"):
             base_url = "https://api.groq.com/openai/v1"
-            if "gpt" in model.lower() or "gemini" in model.lower():
-                model = "llama-3.1-8b-instant"
+            # Groq's active high-speed production model
+            if not model or "llama" in model.lower() or "gpt-4" in model.lower():
+                model = "openai/gpt-oss-20b"
 
         # 2. Google Gemini Detection (Keys always start with 'AIza')
         elif raw_key.startswith("AIza"):
             base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
-            if "gpt" in model.lower() or "llama" in model.lower():
+            if not model or "llama" in model.lower() or "gpt" in model.lower():
                 model = "gemini-1.5-flash"
 
         # 3. Default OpenAI
-        elif not base_url:
-            base_url = "https://api.openai.com/v1"
+        else:
+            if not base_url:
+                base_url = "https://api.openai.com/v1"
+            if not model:
+                model = "gpt-4o-mini"
 
         if base_url:
             base_url = base_url.strip()
@@ -78,7 +81,7 @@ class AIService:
         temperature: float = 0.3,
     ) -> str:
         """Call completion API with auto-routing."""
-        client, model = self._initialize_client()
+        client, model = self._get_client_and_model()
 
         try:
             response = client.chat.completions.create(
