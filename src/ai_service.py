@@ -26,17 +26,27 @@ class AIService:
         self._client: Optional[OpenAI] = None
 
     def _get_client(self) -> OpenAI:
-        """Initialize or retrieve the OpenAI client."""
+        """Initialize or retrieve the OpenAI client with auto-provider detection."""
         if not self.config.api_key:
             raise MissingCredentialsError(
                 "API key not found. Please configure your key in Streamlit secrets (.streamlit/secrets.toml) "
                 "or as the AI_API_KEY environment variable."
             )
 
+        # Automatic detection for Groq keys
+        base_url = self.config.base_url
+        model = self.config.model
+
+        if self.config.api_key.startswith("gsk_"):
+            base_url = "https://api.groq.com/openai/v1"
+            # Fallback to supported Groq model if an OpenAI model was set
+            if "gpt" in model.lower():
+                model = "llama-3.1-8b-instant"
+
         if self._client is None:
             self._client = OpenAI(
                 api_key=self.config.api_key,
-                base_url=self.config.base_url,
+                base_url=base_url,
                 timeout=float(self.config.timeout_seconds),
                 max_retries=2,
             )
@@ -51,9 +61,14 @@ class AIService:
         """Call LLM completion API and extract text response."""
         client = self._get_client()
 
+        # Re-resolve model name in case key is Groq
+        model = self.config.model
+        if self.config.api_key.startswith("gsk_") and "gpt" in model.lower():
+            model = "llama-3.1-8b-instant"
+
         try:
             response = client.chat.completions.create(
-                model=self.config.model,
+                model=model,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_message},
