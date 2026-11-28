@@ -1,89 +1,43 @@
 # Product Requirement Document (PRD)
 
 ## 1. Product Overview
-- **Product Name:** AI-Powered Language Translation Assistant
-- **Value Proposition:** "Translate beyond words. Understand the meaning, preserve the context, and communicate naturally."
-- **Summary:** A lightweight, production-minded Streamlit web application that delivers high-fidelity, context-aware translations across international languages with nuanced tone adaptation (Formal, Casual, Professional) and automatic language detection.
+- **Product:** AI-Powered Language Translation Assistant
+- **Value Proposition:** *"Translate beyond words. Understand the meaning, preserve the context, and communicate naturally."*
+- **Summary:** A lightweight, production-ready Streamlit application delivering context-aware translations with tone adaptation (Formal, Casual, Professional) and automatic language detection.
 
-## 2. Problem Statement
-Traditional translation engines operate primarily on statistical phrase mapping or literal grammatical token translation. This creates key problems for modern global communicators:
-1. **Context Loss:** Idioms, cultural subtleties, and sentence-level intents are often translated literally or lost entirely.
-2. **Tone Mismatch:** A translation suitable for casual chat may sound inappropriate or jarring in an executive email, business proposal, or customer support context.
-3. **Friction in Workflow:** Users frequently deal with tedious manual source language selection and awkward copy-pasting from cluttered interfaces.
+## 2. Problem & Solution
+- **Problem:** Traditional translators translate word-for-word, losing context, cultural nuances, and interpersonal tone, leading to awkward or unprofessional communication.
+- **Solution:** An AI-driven translation engine that interprets intent, matches the requested communication tone, and provides a seamless, one-click copy interface.
 
-## 3. Target Users & Pain Points
-### Target Users
-- **Global Professionals & Executives:** Needing accurate, respectful, and appropriately toned communications in partner languages.
-- **Remote Teams & Freelancers:** Communicating across language borders with cross-cultural colleagues.
-- **Multilingual Creators & Translators:** Needing quick drafting with fine-tuned tone adaptation.
-
-### User Pain Points
-- Fear of sounding inadvertently blunt, disrespectful, or overly informal in cross-border professional dialogues.
-- Time wasted manually switching input languages.
-- Clunky ad-heavy online tools with poor ergonomics and lack of quick copy features.
-
-## 4. MVP Objectives
-- Deliver a clean, responsive single-page Streamlit application.
-- Provide reliable automatic source language detection.
-- Provide context-aware translation into major target languages (e.g., Urdu, Spanish, French, German, Chinese, Arabic, Japanese, Hindi, English).
-- Offer 3 distinct tone modes: **Formal**, **Casual**, and **Professional**.
-- Provide robust client-side and server-side validation (length limits, empty inputs, prompt injection defenses).
-- Support seamless one-click clipboard copying.
-- Ensure 100% secure credential management compliant with Streamlit Community Cloud (`st.secrets`).
-
-## 5. Functional Requirements
-| ID | Requirement | Description |
+## 3. Core Users & Pain Points
+| User Group | Key Pain Point | Solution |
 |---|---|---|
-| FR-01 | Text Input | Multiline text area allowing typing or pasting text up to 5,000 characters. Character counter provided. |
-| FR-02 | Language Detection | Real-time / on-demand automatic detection of source language with ISO code and friendly language name. |
-| FR-03 | Target Selection | Selection of target language from a curated list of supported international languages. |
-| FR-04 | Tone Adjustment | Three selectable communication tones: Formal, Casual, Professional. |
-| FR-05 | Contextual Translation | Translation that preserves names, dates, numbers, technical terminology, and contextual meaning. |
-| FR-06 | Translation Output | Clearly rendered output field supporting right-to-left (RTL) scripts (e.g. Urdu, Arabic) and left-to-right (LTR) scripts. |
-| FR-07 | Copy Functionality | Instant copy button allowing users to place output onto system clipboard. |
-| FR-08 | Input Validation | Validation against empty strings, whitespace-only queries, and excessive payload lengths. |
-| FR-09 | Error Resilience | Clear inline UI notifications for missing secrets, network timeouts, or rate limits. |
+| **Global Professionals** | Sounding inadvertently blunt or informal in business | Professional & Formal tone presets |
+| **Remote Cross-Border Teams** | Slower workflow switching languages manually | Instant automatic source detection |
+| **Content Creators & Freelancers** | Context & idiom loss across multi-language drafting | Nuance-preserving LLM translations |
 
-## 6. Non-Functional Requirements
-- **Performance:** Response time under 3 seconds for standard paragraphs (< 500 words).
-- **Security:** Zero credential exposure; keys loaded strictly via `st.secrets` or environment variables; sanitized untrusted prompt inputs.
-- **Reliability:** Graceful fallbacks when primary translation/AI endpoints experience transient outages.
-- **Usability:** Responsive layout on desktop and mobile displays with clean typography and minimal visual clutter.
-- **Maintainability:** Modular separation of concerns across config, validation, language detection, AI service, and presentation layers.
+## 4. MVP Functional Scope
+- **Text Input:** Multi-line text box with real-time character counting (max 5,000 characters).
+- **Auto-Detection:** Automatic source language identification via local heuristics.
+- **Target Selection:** Curated dropdown of global languages (Urdu, Spanish, French, German, Arabic, etc.).
+- **Tone Presets:**
+  - `Professional`: Polished, respectful, business-appropriate.
+  - `Formal`: Dignified, grammatically orthodox, ceremonial.
+  - `Casual`: Friendly, conversational, modern everyday idioms.
+- **Directional Rendering:** Natural RTL rendering for Urdu and Arabic scripts, LTR for others.
+- **One-Click Copy:** Instant clipboard copy functionality.
+- **Resilience:** Graceful handling of missing secrets, rate limits, and network timeouts.
 
-## 7. Out-of-Scope for MVP
-- Audio transcription / Speech-to-Text (STT) and Text-to-Speech (TTS).
-- Document file uploads (PDF, DOCX) and OCR translation.
-- User authentication and persistent translation history database.
-- Fine-tuning custom machine learning models.
+## 5. Non-Functional Requirements
+- **Performance:** Sub-3s response time for standard paragraphs (< 500 words).
+- **Security:** Zero credential exposure; keys isolated via `st.secrets` / environment variables.
+- **Prompt Safety:** User input delimited as untrusted data to prevent prompt injection.
 
-## 8. User Workflow & Stories
-### Workflow
-1. User enters or pastes text in the Source Input area.
-2. System detects the source language (or flags it during processing).
-3. User selects target language and desired tone (e.g., Target: Urdu, Tone: Professional).
-4. User clicks "Translate".
-5. App validates inputs, applies prompt templates, calls AI service, and renders translated text.
-6. User reviews translation and clicks "Copy to Clipboard".
+## 6. Out-of-Scope (MVP)
+- Speech-to-Text / Audio synthesis (TTS).
+- Document parsing (PDF, DOCX).
+- Multi-user authentication & database persistence.
 
-### User Story Example
-> *As a business professional drafting a note to an offshore partner in Pakistan, I want to paste my English message, select Urdu with a "Professional" tone, and obtain a culturally natural translation so that I can establish a respectful working relationship without linguistic friction.*
-
-## 9. Acceptance Criteria
-- Given text `"I am looking forward to working with you."`, target `Urdu`, tone `Professional`:
-  - Detects source as English (`en`).
-  - Generates natural, respectful Urdu translation (e.g., `"میں آپ کے ساتھ کام کرنے کا منتظر ہوں۔"`).
-  - Displays result in a dedicated output card with copy action.
-- Given empty input, clicking translate shows an informative warning and halts execution.
-- Given input exceeding max character limit (5,000 chars), system warns user without crashing.
-- Given missing API key, system displays an actionable configuration prompt instructing user to set `st.secrets`.
-
-## 10. Success Metrics & Risks
-### Success Metrics
-- Translation accuracy & naturalness rating > 90% in testing.
-- UI latency < 2.5s median.
-- 0 leaked API keys in client-side bundles or repository commits.
-
-### Risks & Mitigations
-- **API Rate Limiting / Cost:** Minimized by dual-path design: local fast language detection (`langdetect`) before invoking the LLM, and structured compact prompts.
-- **Prompt Injection:** Treat user text strictly as delimited data inside system prompt envelopes.
+## 7. Success Metrics
+- Translation naturalness & accuracy > 90% across benchmark phrases.
+- Zero API key leaks in commits or client builds.
