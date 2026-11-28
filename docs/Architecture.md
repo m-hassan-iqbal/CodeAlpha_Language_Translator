@@ -4,22 +4,22 @@
 A modular, layered architecture separating presentation, core domain logic, and external AI providers.
 
 ```mermaid
-graph TD
-    User([User / Browser]) <--> App[app.py]
+flowchart TD
+    User["User / Browser"] <--> App["app.py"]
     
-    subgraph UILayer ["UI Layer"]
-        Sidebar[components/sidebar.py]
-        InputSec[components/input_section.py]
-        OutputSec[components/output_section.py]
+    subgraph UI_Layer["UI Layer"]
+        Sidebar["components/sidebar.py"]
+        InputSec["components/input_section.py"]
+        OutputSec["components/output_section.py"]
     end
     
-    subgraph CoreDomain ["Core Domain"]
-        Config[src/config.py]
-        Validator[src/validators.py]
-        Detector[src/language_detector.py]
-        Prompts[src/prompts.py]
-        AIService[src/ai_service.py]
-        Translator[src/translator.py]
+    subgraph Core_Domain["Core Domain"]
+        Config["src/config.py"]
+        Validator["src/validators.py"]
+        Detector["src/language_detector.py"]
+        Prompts["src/prompts.py"]
+        AIService["src/ai_service.py"]
+        Translator["src/translator.py"]
     end
     
     App --> Sidebar
@@ -31,7 +31,7 @@ graph TD
     Translator --> Detector
     Translator --> Prompts
     Translator --> AIService
-    AIService --> LLM["External LLM: OpenAI / Groq / Gemini"]
+    AIService --> LLM["External LLM (OpenAI / Groq / Gemini)"]
 ```
 
 ## 2. Component Responsibilities
