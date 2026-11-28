@@ -66,25 +66,6 @@ ai-language-translator/
 
 ---
 
-## ☁️ Streamlit Community Cloud Deployment
-
-1. Push your code to your **GitHub** repository.
-2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/).
-3. Click **"New app"**, select your repository, branch, and set `Main file path` to `app.py`.
-4. Open **Advanced Settings** &rarr; **Secrets** and paste:
-   ```toml
-   [ai]
-   api_key = "your-actual-api-key"
-   model = "gpt-4o-mini"
-
-   [app]
-   max_input_length = 5000
-   request_timeout_seconds = 30
-   ```
-5. Click **Deploy!**
-
----
-
 ## 🛡️ Security & Quality Assurance
 
 - **Zero Key Leaks:** API keys are never hardcoded and `.streamlit/secrets.toml` is ignored by Git.
