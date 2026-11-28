@@ -171,7 +171,7 @@ def main():
         """
         <div class="brand-header-wrapper">
             <div class="brand-badge">✨ Context-Aware Language Studio</div>
-            <div class="brand-headline">Lumina<span>Translate</span></div>
+            <div class="brand-headline">Language <span>Translator</span></div>
             <div class="brand-tagline">"Translate beyond words. Understand the meaning, preserve the context, and communicate naturally."</div>
         </div>
         """,
