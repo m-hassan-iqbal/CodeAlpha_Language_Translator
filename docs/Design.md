@@ -1,63 +1,41 @@
 # UI/UX Design Specification
 
 ## 1. Design Philosophy
-- **Modern, Minimal & Functional:** Prioritize clarity, legibility, and high information-scent over decorative complexity.
-- **Cognitive Ergonomics:** Group controls intuitively: inputs and intent parameters on top/left, detected signals in context, outputs prominently displayed with immediate actions.
-- **Non-blocking Visual Flow:** Fluid feedback using Streamlit spinners, clean badge-style tags, and accessible alerts.
+- **Clean & Professional:** Purpose-driven layout with zero visual clutter.
+- **Ergonomic Flow:** Logical progression: Input &rarr; Target & Tone &rarr; Output &rarr; Copy.
+- **Immediate Feedback:** Clear loading indicators, validation warnings, and status badges.
 
-## 2. Color Palette & Typography
-- **Primary Accent:** Slate Indigo (`#4F46E5` / `#6366F1`) for primary actions and highlights.
-- **Backgrounds:** Clean system background (`#F8FAFC` light / `#0F172A` dark mode compatible).
-- **Surface Cards:** High-contrast neutral cards (`#FFFFFF` in light / `#1E293B` in dark) with subtle borders (`#E2E8F0`).
-- **Status Tints:**
+## 2. Visual Palette & Typography
+- **Primary Accent:** Slate Indigo (`#4F46E5`) for primary actions and buttons.
+- **Backgrounds:** Clean neutral background (`#F8FAFC`) with subtle card borders (`#CBD5E1`).
+- **Status Colors:**
   - Success: Emerald (`#10B981`)
-  - Warning/Notice: Amber (`#F59E0B`)
+  - Warning: Amber (`#F59E0B`)
   - Error: Crimson (`#EF4444`)
-- **Typography:** System sans-serif stack (`Inter`, `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `sans-serif`) ensuring crisp legibility across high-DPI displays.
+- **Typography:** System sans-serif stack (`Inter`, `-apple-system`, `Segoe UI`) for crisp cross-platform readability.
 
-## 3. Layout & Component Hierarchy
+## 3. UI Layout & Component Structure
 ```text
-+-------------------------------------------------------------------------+
-| [Header] AI-Powered Language Translation Assistant                     |
-| Context-aware translation with tone adjustment (Formal, Casual, Pro)   |
-+-----------------------------------+-------------------------------------+
-| [Sidebar]                         | [Main Area]                         |
-| - App Overview                    | +---------------------------------+ |
-| - API Status Badge                | | Source Text Input Area          | |
-| - Supported Languages (20+)       | | [Char count: 42 / 5000]         | |
-| - Usage Tips                      | +---------------------------------+ |
-|                                   | Detected Language: English (Auto)   |
-|                                   | +---------------------------------+ |
-|                                   | | Target Lang: [ Urdu        v ]  | |
-|                                   | | Tone:        (x) Professional   | |
-|                                   | |              ( ) Formal         | |
-|                                   | |              ( ) Casual         | |
-|                                   | +---------------------------------+ |
-|                                   | [ Translate Button (Primary) ]     |
-|                                   |                                     |
-|                                   | +---------------------------------+ |
-|                                   | | Translation Output Card         | |
-|                                   | | "میں آپ کے ساتھ کام کرنے..."    | |
-|                                   | | [ Copy to Clipboard ]           | |
-|                                   | +---------------------------------+ |
-+-----------------------------------+-------------------------------------+
++-------------------------------------------------------------------+
+| AI-Powered Language Translation Assistant                         |
+| "Translate beyond words. Understand meaning, preserve context..."  |
++------------------------------+------------------------------------+
+| SIDEBAR                      | MAIN WORKSPACE                     |
+| - App Overview               | [1. Enter Text & Settings]         |
+| - System Status (Ready/Warn) | - Source Text Area (with counter)  |
+| - Supported Languages List   | - Target Language Selector         |
+| - Tone Usage Guidelines      | - Tone Radio Buttons               |
+|                              | [ Translate Text (Primary) ]    |
+|                              |                                    |
+|                              | [2. Translation Output]            |
+|                              | - Badges: Detected | Target | Tone |
+|                              | - Translated Text (RTL / LTR card) |
+|                              | - One-Click Copy Block          |
++------------------------------+------------------------------------+
 ```
 
-## 4. Input & Output Design
-- **Source Input:** Full-width multiline `st.text_area` with clear placeholder text, real-time character counter, and clear/reset convenience.
-- **Language Detection Pill:** Visible tag displaying detected source language (e.g. `🌐 Detected: English (en)`).
-- **Target Language Selector:** Searchable `st.selectbox` containing common international languages sorted intuitively.
-- **Tone Selector:** Horizontal radio button pill group:
-  - **Professional:** Courteous, polished, business-oriented.
-  - **Formal:** Respectful, grammatically orthodox, ceremonial.
-  - **Casual:** Friendly, conversational, modern everyday idioms.
-- **Output Container:** Structured card featuring:
-  - Directional script support (Urdu/Arabic render right-to-left naturally).
-  - Modern Copy-to-Clipboard integration using Streamlit clipboard component/st.code or custom safe JS trigger.
-  - Clear translation metadata (Target language & applied tone badge).
-
-## 5. Loading, Error & Accessibility States
-- **Loading State:** `st.spinner("Analyzing context and translating...")` ensures clear feedback during API transit.
-- **Validation Alerts:** Inline `st.warning()` for empty input or text exceeding length limits.
-- **API Errors:** Friendly `st.error()` providing actionable instructions (e.g., "API key missing. Please configure `st.secrets['ai']['api_key']` in your settings.").
-- **Accessibility:** High contrast ratios (WCAG AA compliant), standard keyboard navigation, screen-reader readable labels.
+## 4. Key Ergonomic Features
+- **Live Character Counter:** Displays character usage up to 5,000 max.
+- **Automatic Language Pill:** Shows detected language code and name (e.g. `Detected: English (en)`).
+- **Native Script Direction:** Automatically renders Urdu and Arabic right-to-left (`RTL`) for natural reading.
+- **One-Click Copy:** Streamlit code container provides native one-click clipboard copying.
