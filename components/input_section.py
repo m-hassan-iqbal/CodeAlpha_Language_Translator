@@ -1,60 +1,81 @@
-"""Input section component for source text, tone, and language selection."""
+"""Bespoke input component for text, tone selection, and language controls."""
 
 import streamlit as st
 from src.config import SUPPORTED_LANGUAGES, SUPPORTED_TONES, AppConfig
 
 
 def render_input_section(config: AppConfig) -> dict:
-    """
-    Render text input area, language selectors, tone options, and translate button.
-    Returns a dictionary of current user inputs.
-    """
-    st.subheader("1. Enter Text & Settings")
-
-    source_text = st.text_area(
-        label="Source Text",
-        placeholder="Type or paste the text you want to translate here (e.g. 'I am looking forward to working with you.')...",
-        height=160,
-        help=f"Maximum allowed length: {config.max_input_length} characters.",
-        key="source_text_input",
-    )
-
-    current_len = len(source_text) if source_text else 0
-    char_color = "red" if current_len > config.max_input_length else "gray"
+    """Render branded source input area with live metrics and styled controls."""
     st.markdown(
-        f"<div style='text-align: right; color: {char_color}; font-size: 0.85rem; margin-top: -10px;'>"
-        f"Characters: {current_len} / {config.max_input_length}</div>",
+        """
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem;">
+            <div style="font-size: 1.15rem; font-weight: 700; color: #1E293B; letter-spacing: -0.01em;">
+                ✍️ Source Text
+            </div>
+            <span style="font-size: 0.8rem; color: #64748B; font-weight: 500;">
+                Live Context Analysis
+            </span>
+        </div>
+        """,
         unsafe_allow_html=True,
     )
 
-    col1, col2 = st.columns(2)
+    # Multiline text input
+    source_text = st.text_area(
+        label="Source Text Input",
+        label_visibility="collapsed",
+        placeholder="Type or paste your message here (e.g. 'I am looking forward to working with you on this initiative')...",
+        height=190,
+        help=f"Limit: {config.max_input_length} characters.",
+        key="source_text_input",
+    )
 
-    with col1:
+    # Clean character & word count tracker
+    current_len = len(source_text) if source_text else 0
+    words_count = len(source_text.split()) if source_text else 0
+    char_color = "#EF4444" if current_len > config.max_input_length else "#64748B"
+
+    st.markdown(
+        f"""
+        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #64748B; margin-top: -6px; margin-bottom: 1.2rem;">
+            <span>Words: <strong>{words_count}</strong></span>
+            <span style="color: {char_color};">Characters: <strong>{current_len}</strong> / {config.max_input_length}</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # Controls Row
+    col_lang, col_tone = st.columns([1, 1], gap="medium")
+
+    with col_lang:
+        st.markdown("<div style='font-size: 0.9rem; font-weight: 600; color: #334155; margin-bottom: 4px;'>🎯 Target Language</div>", unsafe_allow_html=True)
         target_options = {code: name for code, name in SUPPORTED_LANGUAGES.items() if code != "auto"}
         lang_codes = list(target_options.keys())
         default_target_idx = lang_codes.index("ur") if "ur" in lang_codes else 0
 
         target_code = st.selectbox(
             label="Target Language",
+            label_visibility="collapsed",
             options=lang_codes,
             index=default_target_idx,
             format_func=lambda code: f"{target_options[code]} ({code})",
-            help="Select the language you want to translate into.",
             key="target_lang_select",
         )
 
-    with col2:
+    with col_tone:
+        st.markdown("<div style='font-size: 0.9rem; font-weight: 600; color: #334155; margin-bottom: 4px;'>🎭 Communication Tone</div>", unsafe_allow_html=True)
         selected_tone = st.radio(
-            label="Communication Tone",
+            label="Tone Selector",
+            label_visibility="collapsed",
             options=SUPPORTED_TONES,
             index=0,
             horizontal=True,
-            help="Choose the interpersonal communication style for the translation.",
             key="tone_radio",
         )
 
-    st.markdown("<br>", unsafe_allow_html=True)
-    translate_clicked = st.button("🚀 Translate Text", type="primary", use_container_width=True)
+    st.markdown("<div style='margin-top: 1.4rem;'></div>", unsafe_allow_html=True)
+    translate_clicked = st.button("✨ Translate with Context & Tone", type="primary", use_container_width=True)
 
     return {
         "text": source_text,
