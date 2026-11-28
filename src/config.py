@@ -44,16 +44,19 @@ def load_config() -> AppConfig:
     max_len = 5000
     timeout_sec = 30
 
-    # Check Streamlit secrets safely
+    # 1. Check Streamlit secrets safely
     try:
         import streamlit as st
 
-        if hasattr(st, "secrets"):
+        if hasattr(st, "secrets") and st.secrets:
             if "ai" in st.secrets:
                 ai_sec = st.secrets["ai"]
-                api_key = ai_sec.get("api_key", "")
-                model = ai_sec.get("model", model)
-                base_url = ai_sec.get("base_url", None)
+                api_key = str(ai_sec.get("api_key", ""))
+                model = str(ai_sec.get("model", model))
+                raw_base_url = ai_sec.get("base_url", None)
+                if raw_base_url and str(raw_base_url).strip():
+                    base_url = str(raw_base_url).strip()
+                    
             if "app" in st.secrets:
                 app_sec = st.secrets["app"]
                 max_len = int(app_sec.get("max_input_length", max_len))
@@ -61,7 +64,7 @@ def load_config() -> AppConfig:
     except Exception:
         pass
 
-    # Fallback to standard environment variables
+    # 2. Fallback to standard environment variables
     if not api_key:
         api_key = os.getenv("AI_API_KEY", "") or os.getenv("OPENAI_API_KEY", "")
     if "AI_MODEL" in os.environ:
@@ -69,10 +72,18 @@ def load_config() -> AppConfig:
     if "AI_BASE_URL" in os.environ:
         base_url = os.environ["AI_BASE_URL"]
 
+    # 3. Clean and normalize
+    api_key = api_key.strip()
+    model = model.strip()
+    if base_url:
+        base_url = base_url.strip()
+        # Remove trailing slash if present for standard endpoint matching
+        base_url = base_url.rstrip("/")
+
     return AppConfig(
-        api_key=api_key.strip(),
-        model=model.strip(),
-        base_url=base_url.strip() if base_url else None,
+        api_key=api_key,
+        model=model,
+        base_url=base_url if base_url else None,
         max_input_length=max_len,
         timeout_seconds=timeout_sec,
     )
