@@ -1,18 +1,18 @@
-"""Bespoke input component for text, tone selection, and language controls."""
+"""Bespoke input component with dark & light theme responsiveness."""
 
 import streamlit as st
 from src.config import SUPPORTED_LANGUAGES, SUPPORTED_TONES, AppConfig
 
 
 def render_input_section(config: AppConfig) -> dict:
-    """Render branded source input area with live metrics and styled controls."""
+    """Render source input area adapting seamlessly to light and dark theme backgrounds."""
     st.markdown(
         """
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem;">
-            <div style="font-size: 1.15rem; font-weight: 700; color: #1E293B; letter-spacing: -0.01em;">
+            <div style="font-size: 1.15rem; font-weight: 700; color: var(--brand-text-main, #0F172A); letter-spacing: -0.01em;">
                 ✍️ Source Text
             </div>
-            <span style="font-size: 0.8rem; color: #64748B; font-weight: 500;">
+            <span style="font-size: 0.8rem; color: var(--brand-text-muted, #94A3B8); font-weight: 500;">
                 Live Context Analysis
             </span>
         </div>
@@ -33,11 +33,11 @@ def render_input_section(config: AppConfig) -> dict:
     # Clean character & word count tracker
     current_len = len(source_text) if source_text else 0
     words_count = len(source_text.split()) if source_text else 0
-    char_color = "#EF4444" if current_len > config.max_input_length else "#64748B"
+    char_color = "#EF4444" if current_len > config.max_input_length else "var(--brand-text-muted, #94A3B8)"
 
     st.markdown(
         f"""
-        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #64748B; margin-top: -6px; margin-bottom: 1.2rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--brand-text-muted, #94A3B8); margin-top: -6px; margin-bottom: 1.2rem;">
             <span>Words: <strong>{words_count}</strong></span>
             <span style="color: {char_color};">Characters: <strong>{current_len}</strong> / {config.max_input_length}</span>
         </div>
@@ -49,7 +49,10 @@ def render_input_section(config: AppConfig) -> dict:
     col_lang, col_tone = st.columns([1, 1], gap="medium")
 
     with col_lang:
-        st.markdown("<div style='font-size: 0.9rem; font-weight: 600; color: #334155; margin-bottom: 4px;'>🎯 Target Language</div>", unsafe_allow_html=True)
+        st.markdown(
+            "<div style='font-size: 0.9rem; font-weight: 600; color: var(--brand-text-sub, #CBD5E1); margin-bottom: 4px;'>🎯 Target Language</div>", 
+            unsafe_allow_html=True
+        )
         target_options = {code: name for code, name in SUPPORTED_LANGUAGES.items() if code != "auto"}
         lang_codes = list(target_options.keys())
         default_target_idx = lang_codes.index("ur") if "ur" in lang_codes else 0
@@ -64,7 +67,10 @@ def render_input_section(config: AppConfig) -> dict:
         )
 
     with col_tone:
-        st.markdown("<div style='font-size: 0.9rem; font-weight: 600; color: #334155; margin-bottom: 4px;'>🎭 Communication Tone</div>", unsafe_allow_html=True)
+        st.markdown(
+            "<div style='font-size: 0.9rem; font-weight: 600; color: var(--brand-text-sub, #CBD5E1); margin-bottom: 4px;'>🎭 Communication Tone</div>", 
+            unsafe_allow_html=True
+        )
         selected_tone = st.radio(
             label="Tone Selector",
             label_visibility="collapsed",
