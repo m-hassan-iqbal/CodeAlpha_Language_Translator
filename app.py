@@ -14,7 +14,7 @@ from components.output_section import render_output_section
 
 # 1. Page Configuration
 st.set_page_config(
-    page_title="LuminaTranslate • Contextual AI Studio",
+    page_title="Language Translator • Contextual AI Studio",
     page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded",
