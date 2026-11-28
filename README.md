@@ -66,65 +66,6 @@ ai-language-translator/
 
 ---
 
-## 🚀 Quickstart & Local Setup
-
-### 1. Clone & Set Up Virtual Environment
-
-```bash
-git clone https://github.com/YOUR_USERNAME/ai-language-translator.git
-cd ai-language-translator
-
-# Create virtual environment
-python -m venv venv
-
-# Activate virtual environment
-# On Windows:
-venv\Scripts\activate
-# On macOS/Linux:
-source venv/bin/activate
-```
-
-### 2. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Configure API Credentials
-
-Copy the example secrets file:
-```bash
-cp .streamlit/secrets.toml.example .streamlit/secrets.toml
-```
-
-Edit `.streamlit/secrets.toml`:
-```toml
-[ai]
-api_key = "your-actual-api-key"
-model = "gpt-4o-mini"
-# base_url = "https://api.openai.com/v1"   # Optional: customize for Groq, Gemini, or OpenRouter
-
-[app]
-max_input_length = 5000
-request_timeout_seconds = 30
-```
-
-> **Compatible Providers:** Works with OpenAI (`gpt-4o-mini`), Groq (`llama-3.3-70b-versatile`), Google Gemini (OpenAI compat), or OpenRouter by configuring `base_url` and `model`.
-
-### 4. Run Application
-
-```bash
-streamlit run app.py
-```
-
-### 5. Run Unit Tests
-
-```bash
-pytest tests/ -v
-```
-
----
-
 ## ☁️ Streamlit Community Cloud Deployment
 
 1. Push your code to your **GitHub** repository.
@@ -151,7 +92,3 @@ pytest tests/ -v
 - **Unit Tested:** Tests in `tests/` use mocked API calls, ensuring high reliability without incurring network costs during automated CI/CD runs.
 
 ---
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
